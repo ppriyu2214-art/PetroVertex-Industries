@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PetroVertex Industries Limited – Chemistry that Powers the World</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;color:#222;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+:root{--navy:#0B2348;--dark:#05111f;--gray:#F5F5F5}
+.topbar{background:var(--navy);color:#fff;font-size:12px;padding:6px 0;position:relative;z-index:1000}
+.topbar a{color:rgba(255,255,255,.8);transition:color .2s}
+.topbar a:hover{color:#fff}
+.topbar .divider{margin:0 10px;opacity:.4}
+.ticker{font-size:11px;color:rgba(255,255,255,.7)}
+.ticker span{margin-left:16px}
+.navbar-main{background:#fff;position:sticky;top:0;z-index:999;box-shadow:none;transition:box-shadow .3s}
+.navbar-main.scrolled{box-shadow:0 2px 16px rgba(0,0,0,.12)}
+.navbar-main .brand{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);letter-spacing:-.3px;line-height:1.1}
+.navbar-main .brand small{display:block;font-family:'Nunito',sans-serif;font-size:10px;font-weight:600;color:#888;letter-spacing:1px;text-transform:uppercase}
+.nav-links{list-style:none;display:flex;gap:0;margin:0;padding:0}
+.nav-links > li{position:relative}
+.nav-links > li > a{display:block;padding:22px 16px;font-size:15px;font-weight:600;color:#222;letter-spacing:.2px;border-bottom:2px solid transparent;transition:all .2s}
+.nav-links > li > a:hover,.nav-links > li.active > a{color:var(--navy);border-bottom-color:var(--navy)}
+.nav-links > li:hover .mega-menu{display:flex}
+.mega-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;min-width:700px;padding:32px;gap:40px;z-index:9999;border-top:3px solid rgba(255,255,255,.15)}
+.mega-menu.wide{min-width:900px}
+.mega-col{min-width:180px}
+.mega-col h6{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px}
+.mega-col a{display:block;font-size:13px;color:rgba(255,255,255,.8);padding:4px 0;transition:color .2s}
+.mega-col a:hover{color:#fff}
+.mega-col .section-head{font-size:13px;font-weight:700;color:rgba(255,255,255,.6);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.5px}
+.hamburger-btn{background:none;border:none;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px}
+.hamburger-btn span{display:block;width:24px;height:2px;background:#222;transition:.3s}
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1100;display:none;opacity:0;transition:opacity .3s}
+.sidebar-overlay.open{display:block;opacity:1}
+.sidebar{position:fixed;top:0;left:-340px;width:320px;height:100%;background:#fff;z-index:1101;overflow-y:auto;transition:left .35s cubic-bezier(.4,0,.2,1)}
+.sidebar.open{left:0}
+.sidebar-header{background:var(--navy);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+.sidebar-header .brand{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:#fff}
+.sidebar-close{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+.sidebar-nav{padding:12px 0}
+.sidebar-section{border-bottom:1px solid #eee}
+.sidebar-section-toggle{width:100%;background:none;border:none;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;color:#222;cursor:pointer;text-align:left;font-family:'Nunito',sans-serif}
+.sidebar-section-toggle .icon{transition:transform .3s}
+.sidebar-section-toggle.open .icon{transform:rotate(180deg)}
+.sidebar-sub{display:none;padding:0 24px 12px 36px;background:#fafafa}
+.sidebar-sub.open{display:block}
+.sidebar-sub a{display:block;padding:7px 0;font-size:13px;color:#444;border-bottom:1px solid #f0f0f0;font-family:'Nunito',sans-serif}
+.sidebar-sub a:last-child{border-bottom:none}
+.sidebar-contact-link{display:block;padding:14px 24px;font-size:15px;font-weight:700;color:#222;border-bottom:1px solid #eee;font-family:'Nunito',sans-serif}
+.search-overlay{position:fixed;inset:0;background:rgba(11,35,72,.97);z-index:2000;display:none;align-items:center;justify-content:center}
+.search-overlay.open{display:flex}
+.search-box{width:100%;max-width:700px;padding:0 24px}
+.search-box input{width:100%;background:transparent;border:none;border-bottom:2px solid rgba(255,255,255,.4);color:#fff;font-size:32px;font-family:'Playfair Display',serif;padding:12px 0;outline:none}
+.search-box input::placeholder{color:rgba(255,255,255,.35)}
+.search-close{position:absolute;top:24px;right:32px;background:none;border:none;color:#fff;font-size:28px;cursor:pointer}
+.hero-carousel{position:relative;height:88vh;min-height:560px;overflow:hidden;background:#000}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.hero-slide.active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(5,17,31,.78) 40%,rgba(5,17,31,.1) 100%)}
+.hero-content{position:absolute;inset:0;z-index:2;display:flex;align-items:center}
+.hero-text{max-width:580px;padding:0 80px;color:#fff}
+.hero-eyebrow{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:18px;display:flex;align-items:center;gap:10px;font-family:'Nunito',sans-serif}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:rgba(255,255,255,.5)}
+.hero-text h1{font-size:clamp(32px,3.5vw,52px);font-weight:600;line-height:1.15;margin-bottom:20px;color:#fff;font-family:'Playfair Display',serif}
+.hero-text p{font-size:16px;line-height:1.7;color:rgba(255,255,255,.8);margin-bottom:32px;font-family:'Nunito',sans-serif}
+.hero-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);padding:13px 28px;font-size:14px;font-weight:700;letter-spacing:.5px;transition:all .25s;border:2px solid #fff;font-family:'Nunito',sans-serif}
+.hero-btn:hover{background:var(--navy);color:#fff}
+.hero-nav{position:absolute;bottom:36px;left:80px;z-index:3;display:flex;gap:8px}
+.hero-dot{width:28px;height:3px;background:rgba(255,255,255,.35);cursor:pointer;transition:background .3s,width .3s}
+.hero-dot.active{background:#fff;width:48px}
+.hero-arrow{position:absolute;top:50%;z-index:3;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;transform:translateY(-50%);transition:background .25s;font-size:18px}
+.hero-arrow:hover{background:rgba(255,255,255,.25)}
+.hero-arrow.prev{left:24px}
+.hero-arrow.next{right:24px}
+.section-label{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#888;margin-bottom:12px;font-family:'Nunito',sans-serif}
+.section-title{font-size:clamp(28px,3vw,42px);font-weight:600;color:var(--navy);line-height:1.2;font-family:'Playfair Display',serif}
+.businesses-section{padding:80px 0;background:#fff}
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.biz-card{position:relative;height:320px;overflow:hidden;cursor:pointer}
+.biz-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.biz-card:hover img{transform:scale(1.06)}
+.biz-card::after{content:'';position:absolute;inset:0;background:rgba(5,17,31,.62);transition:background .3s}
+.biz-card.dark-overlay::after{background:rgba(5,17,31,.72)}
+.biz-card:hover::after{background:rgba(5,17,31,.5)}
+.biz-card-label{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.biz-card-label .num{font-size:13px;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:2px;margin-bottom:6px;font-family:'Nunito',sans-serif}
+.biz-card-label .name{font-size:22px;font-weight:500;color:#fff;font-family:'Playfair Display',serif;line-height:1.2}
+.foundation-section{position:relative;height:380px;overflow:hidden}
+.foundation-section img{width:100%;height:100%;object-fit:cover}
+.foundation-section::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(5,17,31,.85) 45%,rgba(5,17,31,.1))}
+.foundation-content{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding:0 80px}
+.foundation-content .label{color:rgba(255,255,255,.7);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;font-family:'Nunito',sans-serif;font-weight:700}
+.foundation-content h2{color:#fff;font-size:38px;font-weight:600;max-width:480px;margin-bottom:20px;font-family:'Playfair Display',serif}
+.foundation-content p{color:rgba(255,255,255,.8);font-size:15px;max-width:440px;line-height:1.7;margin-bottom:24px;font-family:'Nunito',sans-serif}
+.btn-outline-white{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #fff;color:#fff;padding:11px 24px;font-size:13px;font-weight:700;transition:all .25s;font-family:'Nunito',sans-serif}
+.btn-outline-white:hover{background:#fff;color:var(--navy)}
+.sustain-section{padding:80px 0;background:var(--gray)}
+.sustain-tabs{display:flex;border-bottom:2px solid #ddd;margin-bottom:48px;gap:0}
+.s-tab{padding:14px 32px;font-size:15px;font-weight:700;color:#666;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;font-family:'Nunito',sans-serif}
+.s-tab.active{color:var(--navy);border-bottom-color:var(--navy)}
+.s-panel{display:none;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.s-panel.active{display:grid}
+.s-panel .imgs-col{display:flex;flex-direction:column;gap:12px}
+.s-panel img{width:100%;height:300px;object-fit:cover}
+.s-panel .imgs-col img{height:180px}
+.s-panel-text .label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#888;margin-bottom:10px;font-family:'Nunito',sans-serif;font-weight:700}
+.s-panel-text h2{font-size:34px;font-weight:600;color:var(--navy);margin-bottom:16px;font-family:'Playfair Display',serif}
+.s-panel-text p{font-size:15px;line-height:1.8;color:#555;margin-bottom:24px;font-family:'Nunito',sans-serif}
+.investors-section{background:var(--navy);padding:80px 0;color:#fff}
+.investors-section .section-label{color:rgba(255,255,255,.5)}
+.investors-section .section-title{color:#fff}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);margin:48px 0 40px;border:1px solid rgba(255,255,255,.12)}
+.kpi-card{padding:32px 24px;background:rgba(255,255,255,.04)}
+.kpi-card .val{font-family:'Playfair Display',serif;font-size:34px;font-weight:600;color:#fff;margin-bottom:6px}
+.kpi-card .lbl{font-size:12px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:1.5px;font-family:'Nunito',sans-serif;font-weight:600}
+.investor-links{display:flex;flex-wrap:wrap;gap:12px}
+.inv-link{padding:10px 20px;border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.8);font-size:13px;font-weight:600;transition:all .2s;font-family:'Nunito',sans-serif}
+.inv-link:hover{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.6)}
+.careers-section{padding:80px 0;background:#fff}
+.careers-img{height:440px;overflow:hidden;position:relative}
+.careers-img img{width:100%;height:100%;object-fit:cover}
+.careers-img .badge-emp{position:absolute;bottom:24px;left:24px;background:var(--navy);color:#fff;padding:14px 20px;text-align:center}
+.careers-img .badge-emp .num{font-size:28px;font-weight:600;font-family:'Playfair Display',serif}
+.careers-img .badge-emp .sub{font-size:11px;letter-spacing:1px;opacity:.7;margin-top:2px;font-family:'Nunito',sans-serif}
+.perks-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.perk-item{display:flex;gap:14px;align-items:flex-start}
+.perk-icon{width:44px;height:44px;background:var(--gray);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:18px;flex-shrink:0}
+.perk-item h5{font-size:15px;font-weight:700;color:#222;margin-bottom:4px;font-family:'Nunito',sans-serif}
+.perk-item p{font-size:13px;color:#666;line-height:1.6;font-family:'Nunito',sans-serif}
+.news-section{padding:80px 0;background:var(--gray)}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.news-card{background:#fff;overflow:hidden}
+.news-card img{width:100%;height:220px;object-fit:cover;transition:transform .4s}
+.news-card:hover img{transform:scale(1.04)}
+.news-card-body{padding:24px}
+.news-card-date{font-size:11px;color:#888;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;font-family:'Nunito',sans-serif;font-weight:700}
+.news-card-body h4{font-size:18px;font-weight:500;color:var(--navy);margin-bottom:10px;line-height:1.3;font-family:'Playfair Display',serif}
+.news-card-body p{font-size:13px;color:#666;line-height:1.7;margin-bottom:16px;font-family:'Nunito',sans-serif}
+.news-read-more{font-size:13px;font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:6px;font-family:'Nunito',sans-serif}
+.news-read-more::after{content:'→'}
+.contact-section{padding:80px 0;background:#fff}
+.contact-info{padding-right:40px}
+.contact-info h2{font-size:34px;font-weight:600;color:var(--navy);margin-bottom:24px;font-family:'Playfair Display',serif}
+.contact-detail{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start}
+.contact-detail .icon{width:40px;height:40px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.contact-detail p{font-size:14px;color:#555;line-height:1.7;font-family:'Nunito',sans-serif}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;border:1px solid #ddd;padding:12px 16px;font-size:14px;font-family:'Nunito',sans-serif;margin-bottom:16px;outline:none;transition:border .2s}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--navy)}
+.contact-form textarea{height:120px;resize:vertical}
+.btn-navy{background:var(--navy);color:#fff;padding:13px 32px;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:background .2s;font-family:'Nunito',sans-serif}
+.btn-navy:hover{background:#0d2d5e}
+footer{background:var(--dark);color:#fff;padding-top:0}
+.footer-newsletter{background:#0d1f3c;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-newsletter h5{font-size:16px;font-weight:700;color:#fff;font-family:'Nunito',sans-serif}
+.footer-newsletter p{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:0;font-family:'Nunito',sans-serif}
+.newsletter-form{display:flex;gap:0}
+.newsletter-form input{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-right:none;color:#fff;padding:12px 16px;font-size:13px;outline:none;font-family:'Nunito',sans-serif}
+.newsletter-form input::placeholder{color:rgba(255,255,255,.35)}
+.newsletter-form button{background:#fff;color:var(--navy);padding:12px 22px;border:none;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s;font-family:'Nunito',sans-serif}
+.newsletter-form button:hover{background:#e8e8e8}
+.footer-body{padding:56px 0 40px}
+.footer-brand h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#fff;margin-bottom:8px}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.8;max-width:260px;margin-bottom:20px;font-family:'Nunito',sans-serif}
+.footer-contact-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.footer-contact-item i{color:rgba(255,255,255,.4);font-size:13px;margin-top:3px}
+.footer-contact-item span{font-size:12px;color:rgba(255,255,255,.55);line-height:1.6;font-family:'Nunito',sans-serif}
+.footer-col h6{font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);font-family:'Nunito',sans-serif}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.6);padding:5px 0;transition:color .2s;font-family:'Nunito',sans-serif}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:20px 0}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,.4);font-family:'Nunito',sans-serif}
+.social-links{display:flex;gap:10px}
+.social-links a{width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:14px;transition:all .2s}
+.social-links a:hover{background:#fff;color:var(--navy);border-color:#fff}
+.legal-links{display:flex;gap:20px;flex-wrap:wrap}
+.legal-links a{font-size:11px;color:rgba(255,255,255,.4);transition:color .2s;font-family:'Nunito',sans-serif}
+.legal-links a:hover{color:rgba(255,255,255,.7)}
+#pages-container{display:none}
+.detail-page{display:none}
+.detail-page.active{display:block}
+.page-hero{height:52vh;min-height:400px;position:relative;overflow:hidden}
+.page-hero img{width:100%;height:100%;object-fit:cover}
+.page-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(5,17,31,.85) 45%,rgba(5,17,31,.15))}
+.page-hero-content{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding:0 80px}
+.page-hero-content h1{color:#fff;font-size:clamp(32px,4vw,56px);font-weight:600;max-width:600px;margin-bottom:16px;font-family:'Playfair Display',serif}
+.page-hero-content p{color:rgba(255,255,255,.8);font-size:16px;max-width:520px;line-height:1.7;font-family:'Nunito',sans-serif}
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;padding:9px 18px;font-size:13px;cursor:pointer;transition:all .2s;margin-bottom:24px;font-family:'Nunito',sans-serif;font-weight:600}
+.back-btn:hover{background:rgba(255,255,255,.1)}
+.page-content{padding:72px 0;background:#fff}
+.page-content h3{font-size:26px;font-weight:600;color:var(--navy);margin-bottom:14px;font-family:'Playfair Display',serif}
+.page-content p{font-size:15px;color:#555;line-height:1.8;margin-bottom:16px;font-family:'Nunito',sans-serif}
+.page-content .sub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.sub-card{padding:28px;background:var(--gray)}
+.sub-card h4{font-size:18px;font-weight:500;color:var(--navy);margin-bottom:10px;font-family:'Playfair Display',serif}
+.sub-card p{font-size:13px;color:#666;line-height:1.7;font-family:'Nunito',sans-serif}
+@media(max-width:1024px){.nav-links{display:none}.hero-text{padding:0 32px;max-width:500px}.hero-nav{left:32px}.biz-grid{grid-template-columns:repeat(2,1fr)}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.topbar .d-flex{flex-wrap:wrap;gap:6px}.mega-menu{display:none!important}.hero-carousel{height:70vh}.hero-text h1{font-size:26px}.biz-grid{grid-template-columns:1fr}.s-panel{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.perks-grid{grid-template-columns:1fr}.news-grid{grid-template-columns:1fr}.contact-info{padding-right:0;margin-bottom:40px}.foundation-content{padding:0 24px}.foundation-content h2{font-size:26px}.page-hero-content{padding:0 24px}.footer-body .row>div{margin-bottom:32px}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-2">
+        <div class="dropdown" style="position:relative;display:inline-block"><a href="#" style="color:rgba(255,255,255,.8);font-size:12px;font-weight:600">eB2B <i class="fa fa-chevron-down" style="font-size:9px"></i></a></div>
+        <span class="divider">|</span><a href="#">Fraud Alert</a><span class="divider">|</span>
+        <a href="javascript:void(0)" onclick="scrollToContact()">Contact Us</a>
+      </div>
+      <div class="ticker">
+        <span><strong>NSE:</strong> PETROVERT <strong style="color:#7dd">₹2,845.60</strong> <span style="color:#6f6">+1.24%</span></span>
+        <span><strong>BSE:</strong> 500325 <strong style="color:#7dd">₹2,843.20</strong> <span style="color:#6f6">+1.18%</span></span>
+        <span style="color:rgba(255,255,255,.4);font-size:10px">As of 01 Apr 2026 15:30 IST</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar-main" id="mainNav">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between" style="padding:0">
+      <a href="#" class="brand" onclick="showHome();return false;">PetroVertex<small>Industries Limited</small></a>
+      <ul class="nav-links">
+        <li><a href="#" onclick="showPage('about');return false;">About</a>
+          <div class="mega-menu">
+            <div class="mega-col"><h6>Leadership</h6><a href="#" target="_blank">Our History</a><a href="#" target="_blank">Founder-Chairman</a><a href="#" target="_blank">Chairman &amp; MD</a><a href="#" target="_blank">Board of Directors</a><a href="#" target="_blank">Board Committees</a><a href="#" target="_blank">Awards</a></div>
+            <div class="mega-col"><h6>Impact</h6><a href="#" target="_blank">Our Impact</a><a href="#" target="_blank">Corporate Social Responsibility</a><a href="#" target="_blank">PV Foundation</a><a href="#" target="_blank">Products &amp; Brands</a></div>
+            <div class="mega-col"><h6>Technology</h6><a href="#" target="_blank">Innovation</a><a href="#" target="_blank">Research &amp; Technology</a><a href="#" target="_blank">PetroVertex GenNext</a><a href="#" target="_blank">Manufacturing Locations</a></div>
+          </div>
+        </li>
+        <li><a href="#" onclick="showPage('businesses');return false;">Businesses</a>
+          <div class="mega-menu wide">
+            <div class="mega-col"><h6>Energy</h6><a href="#" target="_blank">Oil &amp; Gas E&amp;P</a><a href="#" target="_blank">Refining &amp; Marketing</a><div class="section-head">Petrochemicals</div><a href="#" target="_blank">Textiles</a><a href="#" target="_blank">Polymers</a><a href="#" target="_blank">Polyesters</a><a href="#" target="_blank">Fibre Intermediates</a><a href="#" target="_blank">Aromatics</a><a href="#" target="_blank">Elastomers</a><a href="#" target="_blank">Composites Solutions</a></div>
+            <div class="mega-col"><h6>Other Segments</h6><a href="#" target="_blank">Retail</a><a href="#" target="_blank">Digital Services – Jio</a><a href="#" target="_blank">New Energy &amp; New Materials</a><a href="#" target="_blank">Bioenergy</a><a href="#" target="_blank">Media &amp; Entertainment</a></div>
+          </div>
+        </li>
+        <li><a href="#" onclick="showPage('sustainability-page');return false;">Sustainability</a>
+          <div class="mega-menu">
+            <div class="mega-col"><h6>Environment</h6><a href="#" target="_blank">Sustainability</a><a href="#" target="_blank">Decarbonisation</a></div>
+            <div class="mega-col"><h6>Commitments</h6><a href="#" target="_blank">Net-Zero Carbon</a><a href="#" target="_blank">Health Safety &amp; Environment</a></div>
+          </div>
+        </li>
+        <li><a href="#" onclick="showPage('investors-page');return false;">Investors</a>
+          <div class="mega-menu wide">
+            <div class="mega-col"><h6>Financial</h6><a href="#" target="_blank">Investor Relations</a><div class="section-head">Financial Reporting</div><a href="#" target="_blank">Reports &amp; Results</a><a href="#" target="_blank">Presentations</a><a href="#" target="_blank">Webcast &amp; Transcripts</a><a href="#" target="_blank">Online Annual Report</a><a href="#" target="_blank">Credit Ratings</a><div class="section-head">Shares</div><a href="#" target="_blank">Stock Quote</a><a href="#" target="_blank">Historical Price</a><a href="#" target="_blank">Dividend &amp; Shares</a></div>
+            <div class="mega-col"><h6>Shareholders</h6><a href="#" target="_blank">Corporate Governance</a><a href="#" target="_blank">Shareholding Pattern</a><a href="#" target="_blank">Corporate Announcements</a><a href="#" target="_blank">Policies</a><a href="#" target="_blank">Notices</a><a href="#" target="_blank">Statutory Filings</a><a href="#" target="_blank">Investor Contacts</a><a href="#" target="_blank">Grievance Management</a></div>
+            <div class="mega-col"><h6>Resources</h6><a href="#" target="_blank">Subsidiaries &amp; Associates</a><a href="#" target="_blank">Retail IR</a><a href="#" target="_blank">Financial Statements</a><div class="section-head">Resource Centre</div><a href="#" target="_blank">Other Important Documents</a><a href="#" target="_blank">Tax Strategy</a><a href="#" target="_blank">Petitions</a></div>
+          </div>
+        </li>
+        <li><a href="#" onclick="showPage('careers-page');return false;">Careers</a>
+          <div class="mega-menu">
+            <div class="mega-col"><h6>Careers</h6><a href="#" target="_blank">Working at PetroVertex</a></div>
+            <div class="mega-col"><h6>Opportunities</h6><a href="#" target="_blank">Search &amp; Apply</a></div>
+          </div>
+        </li>
+        <li><a href="#" onclick="showPage('news-page');return false;">News &amp; Media</a>
+          <div class="mega-menu">
+            <div class="mega-col"><h6>News</h6><a href="#" target="_blank">Press Releases</a><a href="#" target="_blank">Events</a></div>
+            <div class="mega-col"><h6>Media</h6><a href="#" target="_blank">Media Kit</a><a href="#" target="_blank">Videos</a><a href="#" target="_blank">Publications</a></div>
+          </div>
+        </li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button class="hamburger-btn" style="flex-direction:row;gap:0;padding:8px" onclick="toggleSearch()"><i class="fa fa-search" style="font-size:18px;color:#333"></i></button>
+        <button class="hamburger-btn" id="hamBtn" onclick="openSidebar()"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box"><p style="color:rgba(255,255,255,.5);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;font-family:'Nunito',sans-serif">Search PetroVertex</p><input type="text" placeholder="Type to search..." autofocus /></div>
+  <button class="search-close" onclick="toggleSearch()"><i class="fa fa-times"></i></button>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header"><span class="brand">PetroVertex</span><button class="sidebar-close" onclick="closeSidebar()"><i class="fa fa-times"></i></button></div>
+  <div class="sidebar-nav">
+    <div class="sidebar-section"><button class="sidebar-section-toggle" onclick="toggleSidebarSection(this)">About <i class="fa fa-chevron-down icon" style="font-size:12px"></i></button><div class="sidebar-sub"><a href="#" target="_blank">Our History</a><a href="#" target="_blank">Chairman &amp; MD</a><a href="#" target="_blank">Board of Directors</a><a href="#" target="_blank">Innovation</a><a href="#" target="_blank">Manufacturing Locations</a></div></div>
+    <div class="sidebar-section"><button class="sidebar-section-toggle" onclick="toggleSidebarSection(this)">Businesses <i class="fa fa-chevron-down icon" style="font-size:12px"></i></button><div class="sidebar-sub"><a href="#" target="_blank">Polymers</a><a href="#" target="_blank">Aromatics</a><a href="#" target="_blank">Fibre Intermediates</a><a href="#" target="_blank">Elastomers</a><a href="#" target="_blank">Refining &amp; Marketing</a><a href="#" target="_blank">New Materials</a></div></div>
+    <div class="sidebar-section"><button class="sidebar-section-toggle" onclick="toggleSidebarSection(this)">Sustainability <i class="fa fa-chevron-down icon" style="font-size:12px"></i></button><div class="sidebar-sub"><a href="#" target="_blank">Sustainability</a><a href="#" target="_blank">Decarbonisation</a><a href="#" target="_blank">Net-Zero Carbon</a></div></div>
+    <div class="sidebar-section"><button class="sidebar-section-toggle" onclick="toggleSidebarSection(this)">Investors <i class="fa fa-chevron-down icon" style="font-size:12px"></i></button><div class="sidebar-sub"><a href="#" target="_blank">Investor Relations</a><a href="#" target="_blank">Annual Reports</a><a href="#" target="_blank">Stock Quote</a><a href="#" target="_blank">Corporate Governance</a></div></div>
+    <div class="sidebar-section"><button class="sidebar-section-toggle" onclick="toggleSidebarSection(this)">Careers <i class="fa fa-chevron-down icon" style="font-size:12px"></i></button><div class="sidebar-sub"><a href="#" target="_blank">Working at PetroVertex</a><a href="#" target="_blank">Search &amp; Apply</a></div></div>
+    <div class="sidebar-section"><button class="sidebar-section-toggle" onclick="toggleSidebarSection(this)">News &amp; Media <i class="fa fa-chevron-down icon" style="font-size:12px"></i></button><div class="sidebar-sub"><a href="#" target="_blank">Press Releases</a><a href="#" target="_blank">Events</a><a href="#" target="_blank">Publications</a></div></div>
+    <a href="javascript:void(0)" class="sidebar-contact-link" onclick="closeSidebar();scrollToContact()">Contact Us</a>
+  </div>
+</div>
+
+<!-- MAIN HOME -->
+<div id="main-home">
+  <section class="hero-carousel" id="heroCarousel">
+    <div class="hero-slide active" id="slide-0">
+      <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1800&h=900&fit=crop&auto=format" alt="Refining" />
+      <div class="hero-content"><div class="hero-text"><div class="hero-eyebrow">Refining &amp; Processing</div><h1>World-Class Petrochemical Operations</h1><p>Operating one of the world’s most complex refinery and petrochemical complexes — driving India’s energy security and exporting to 100+ nations.</p><a href="#" class="hero-btn" onclick="showPage('businesses');return false;"><i class="fa fa-file-alt"></i> Explore Operations</a></div></div>
+    </div>
+    <div class="hero-slide" id="slide-1">
+      <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1800&h=900&fit=crop&auto=format" alt="Polymers" />
+      <div class="hero-content"><div class="hero-text"><div class="hero-eyebrow">Polymers &amp; Plastics</div><h1>Building Tomorrow’s Materials Today</h1><p>PetroVertex is one of the world’s largest producers of polyester yarn and fibre, supplying global industries from fashion to food packaging.</p><a href="#" class="hero-btn" onclick="showPage('businesses');return false;"><i class="fa fa-file-alt"></i> Explore Materials</a></div></div>
+    </div>
+    <div class="hero-slide" id="slide-2">
+      <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1800&h=900&fit=crop&auto=format" alt="Green Chemistry" />
+      <div class="hero-content"><div class="hero-text"><div class="hero-eyebrow">New Energy &amp; Green Chemistry</div><h1>Leading the Transition to Clean Petrochemicals</h1><p>Committed to net-zero carbon by 2035 through green hydrogen, bioenergy, solar and circular economy solutions.</p><a href="#" class="hero-btn" onclick="showPage('sustainability-page');return false;"><i class="fa fa-file-alt"></i> Our Commitment</a></div></div>
+    </div>
+    <div class="hero-slide" id="slide-3">
+      <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1800&h=900&fit=crop&auto=format" alt="R&D" />
+      <div class="hero-content"><div class="hero-text"><div class="hero-eyebrow">Research &amp; Innovation</div><h1>Science Driving Sustainable Growth</h1><p>Our 5,000+ scientists and engineers develop next-generation materials across 8 dedicated R&amp;D centres worldwide.</p><a href="#" class="hero-btn" onclick="showPage('about');return false;"><i class="fa fa-file-alt"></i> Explore R&amp;D</a></div></div>
+    </div>
+    <div class="hero-nav" id="heroDots"><div class="hero-dot active" onclick="goToSlide(0)"></div><div class="hero-dot" onclick="goToSlide(1)"></div><div class="hero-dot" onclick="goToSlide(2)"></div><div class="hero-dot" onclick="goToSlide(3)"></div></div>
+    <button class="hero-arrow prev" onclick="prevSlide()"><i class="fa fa-chevron-left"></i></button>
+    <button class="hero-arrow next" onclick="nextSlide()"><i class="fa fa-chevron-right"></i></button>
+  </section>
+
+  <section class="businesses-section">
+    <div class="container"><div class="text-center mb-5"><div class="section-label">Our Portfolio</div><h2 class="section-title">Businesses that Shape Industries</h2></div></div>
+    <div class="biz-grid">
+      <div class="biz-card dark-overlay" onclick="showPage('businesses')"><img src="https://images.unsplash.com/photo-1559825481-12a05cc00344?w=800&h=600&fit=crop&auto=format" alt="Polymers" /><div class="biz-card-label"><div class="num">01</div><div class="name">Polymers</div></div></div>
+      <div class="biz-card dark-overlay" onclick="showPage('businesses')"><img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&h=600&fit=crop&auto=format" alt="Aromatics" /><div class="biz-card-label"><div class="num">02</div><div class="name">Aromatics</div></div></div>
+      <div class="biz-card" onclick="showPage('businesses')"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop&auto=format" alt="Fibre Intermediates" /><div class="biz-card-label"><div class="num">03</div><div class="name">Fibre Intermediates</div></div></div>
+      <div class="biz-card" onclick="showPage('businesses')"><img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?w=800&h=600&fit=crop&auto=format" alt="Elastomers" /><div class="biz-card-label"><div class="num">04</div><div class="name">Elastomers</div></div></div>
+      <div class="biz-card" onclick="showPage('businesses')"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop&auto=format" alt="Refining" /><div class="biz-card-label"><div class="num">05</div><div class="name">Refining &amp; Marketing</div></div></div>
+      <div class="biz-card" onclick="showPage('businesses')"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=600&fit=crop&auto=format" alt="New Materials" /><div class="biz-card-label"><div class="num">06</div><div class="name">New Materials</div></div></div>
+    </div>
+  </section>
+
+  <section class="foundation-section">
+    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1800&h=600&fit=crop&auto=format" alt="Foundation" />
+    <div class="foundation-content"><div><div class="label">Our Commitment</div><h2>PetroVertex Foundation — Transforming Lives</h2><p>Empowering millions through education, healthcare, rural development and environmental sustainability initiatives across India.</p><a href="#" class="btn-outline-white">Explore Foundation <i class="fa fa-arrow-right"></i></a></div></div>
+  </section>
+
+  <section class="sustain-section">
+    <div class="container">
+      <div class="section-label mb-2">Our Approach</div>
+      <h2 class="section-title mb-4">Committed to a Sustainable Future</h2>
+      <div class="sustain-tabs">
+        <div class="s-tab active" onclick="switchTab('sustainability')">Sustainability</div>
+        <div class="s-tab" onclick="switchTab('innovation')">Innovation</div>
+        <div class="s-tab" onclick="switchTab('impact')">Our Impact</div>
+      </div>
+      <div class="s-panel active" id="tab-sustainability">
+        <div><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800&h=560&fit=crop&auto=format" alt="Sustainability" /></div>
+        <div class="s-panel-text"><div class="label">Environment</div><h2>Net Zero Carbon by 2035</h2><p>PetroVertex has committed to achieving net-zero carbon emissions by 2035. Our integrated approach combines renewable energy, green hydrogen, carbon capture, and circular economy principles across all operations.</p><p>We have invested over ₹75,000 Cr in new energy infrastructure, enabling us to reduce Scope 1 and 2 emissions by 45% since 2018.</p><a href="#" class="btn-navy" style="display:inline-block" onclick="showPage('sustainability-page');return false;">Learn More <i class="fa fa-arrow-right"></i></a></div>
+      </div>
+      <div class="s-panel" id="tab-innovation">
+        <div class="imgs-col">
+          <img src="https://images.unsplash.com/photo-1518770654200-b28ff8c4f2cb?w=800&h=380&fit=crop&auto=format" alt="Innovation 1" />
+          <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=800&h=380&fit=crop&auto=format" alt="Innovation 2" />
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=380&fit=crop&auto=format" alt="Innovation 3" />
+        </div>
+        <div class="s-panel-text"><div class="label">R&amp;D</div><h2>Innovation at Scale</h2><p>With 5,000+ researchers across 8 global R&amp;D centres, PetroVertex leads in next-generation material science, catalyst development, and green chemistry breakthroughs.</p><p>Our patents portfolio has grown 3x in five years, covering bio-based polymers, advanced composites, and sustainable packaging solutions that serve industries worldwide.</p><a href="#" class="btn-navy" style="display:inline-block" onclick="showPage('about');return false;">Explore R&amp;D <i class="fa fa-arrow-right"></i></a></div>
+      </div>
+      <div class="s-panel" id="tab-impact">
+        <div><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&h=560&fit=crop&auto=format" alt="Impact" /></div>
+        <div class="s-panel-text"><div class="label">Community</div><h2>Changing Lives at Scale</h2><p>Through PetroVertex Foundation, we have reached over 40 million beneficiaries with programmes in education, healthcare, rural livelihoods, and digital inclusion.</p><p>Our annual CSR investment exceeds ₹1,200 Cr, making us one of India’s largest corporate social responsibility contributors across 28 states.</p><a href="#" class="btn-navy" style="display:inline-block">Our Impact Report <i class="fa fa-arrow-right"></i></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="investors-section">
+    <div class="container">
+      <div class="row align-items-center mb-0">
+        <div class="col-md-6"><div class="section-label">Financial Performance</div><h2 class="section-title" style="color:#fff">Strong Fundamentals, Consistent Growth</h2></div>
+        <div class="col-md-6 text-md-end"><a href="#" class="btn-outline-white" onclick="showPage('investors-page');return false;">Investor Relations <i class="fa fa-arrow-right"></i></a></div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="val">₹8.2L Cr</div><div class="lbl">Annual Revenue</div></div>
+        <div class="kpi-card"><div class="val">₹62,480 Cr</div><div class="lbl">Net Profit</div></div>
+        <div class="kpi-card"><div class="val">₹14.6L Cr</div><div class="lbl">Market Capitalisation</div></div>
+        <div class="kpi-card"><div class="val">₹7.00</div><div class="lbl">Dividend per Share</div></div>
+      </div>
+      <div class="investor-links">
+        <a href="#" class="inv-link" target="_blank">Annual Reports</a>
+        <a href="#" class="inv-link" target="_blank">Quarterly Results</a>
+        <a href="#" class="inv-link" target="_blank">Stock Quote</a>
+        <a href="#" class="inv-link" target="_blank">Corporate Governance</a>
+        <a href="#" class="inv-link" target="_blank">Shareholding Pattern</a>
+        <a href="#" class="inv-link" target="_blank">Corporate Announcements</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="careers-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-5">
+          <div class="careers-img"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&h=700&fit=crop&auto=format" alt="Careers" /><div class="badge-emp"><div class="num">85,000+</div><div class="sub">Global Employees</div></div></div>
+        </div>
+        <div class="col-lg-7" style="padding-left:48px">
+          <div class="section-label">Join Our Team</div>
+          <h2 class="section-title" style="margin-bottom:12px">Build Your Career at PetroVertex</h2>
+          <p style="color:#555;font-size:15px;line-height:1.7;margin-bottom:8px;font-family:'Nunito',sans-serif">We offer a dynamic environment where talented individuals grow into industry leaders.</p>
+          <div class="perks-grid">
+            <div class="perk-item"><div class="perk-icon"><i class="fa fa-graduation-cap"></i></div><div><h5>Learning &amp; Development</h5><p>World-class training programmes, certifications, and mentorship from industry leaders.</p></div></div>
+            <div class="perk-item"><div class="perk-icon"><i class="fa fa-globe"></i></div><div><h5>Global Opportunities</h5><p>Work across our international facilities and partner sites spanning 30+ countries.</p></div></div>
+            <div class="perk-item"><div class="perk-icon"><i class="fa fa-heartbeat"></i></div><div><h5>Health &amp; Wellness</h5><p>Comprehensive medical coverage, wellness programmes, and employee assistance support.</p></div></div>
+            <div class="perk-item"><div class="perk-icon"><i class="fa fa-chart-bar"></i></div><div><h5>Growth Track</h5><p>Structured career progression with performance-linked rewards and leadership pathways.</p></div></div>
+          </div>
+          <a href="#" class="btn-navy" style="display:inline-block;margin-top:28px" onclick="showPage('careers-page');return false;"><i class="fa fa-search" style="margin-right:8px"></i>Explore Careers</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="news-section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end">
+        <div><div class="section-label">Latest Updates</div><h2 class="section-title">News &amp; Announcements</h2></div>
+        <a href="#" onclick="showPage('news-page');return false;" style="font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:6px;font-family:'Nunito',sans-serif">View All <i class="fa fa-arrow-right"></i></a>
+      </div>
+      <div class="news-grid">
+        <div class="news-card"><div style="overflow:hidden"><img src="https://images.unsplash.com/photo-1560472355-109703aa3edc?w=700&h=440&fit=crop&auto=format" alt="News 1" /></div><div class="news-card-body"><div class="news-card-date">March 2026</div><h4>PetroVertex commissions world’s largest single-train cracker unit</h4><p>The state-of-the-art facility at Dahej complex will produce 2.5 MTPA of ethylene, dramatically increasing downstream polymer capacity.</p><a href="#" class="news-read-more">Read More</a></div></div>
+        <div class="news-card"><div style="overflow:hidden"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700&h=440&fit=crop&auto=format" alt="News 2" /></div><div class="news-card-body"><div class="news-card-date">February 2026</div><h4>PetroVertex signs strategic partnership for green hydrogen production</h4><p>A landmark agreement with leading European energy firms to develop 1 GW green hydrogen capacity by 2030.</p><a href="#" class="news-read-more">Read More</a></div></div>
+        <div class="news-card"><div style="overflow:hidden"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=700&h=440&fit=crop&auto=format" alt="News 3" /></div><div class="news-card-body"><div class="news-card-date">January 2026</div><h4>R&amp;D breakthrough: Bio-based PET achieves commercial purity milestone</h4><p>Our Vadodara research centre has achieved 99.98% purity in bio-based PET production, a global first that unlocks sustainable packaging at scale.</p><a href="#" class="news-read-more">Read More</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-5">
+          <div class="contact-info">
+            <div class="section-label">Get in Touch</div>
+            <h2>Contact PetroVertex</h2>
+            <p style="color:#666;font-size:15px;line-height:1.7;margin-bottom:32px;font-family:'Nunito',sans-serif">Our team is ready to assist with investor queries, media inquiries, business partnerships, and general information requests.</p>
+            <div class="contact-detail"><div class="icon"><i class="fa fa-map-marker-alt"></i></div><p><strong>Registered Office</strong><br />3rd &amp; 4th Floor, Maker Chambers IV<br />222, Nariman Point, Mumbai 400 021<br />Maharashtra, India</p></div>
+            <div class="contact-detail"><div class="icon"><i class="fa fa-phone"></i></div><p><strong>Phone</strong><br />+91 22 3555 5000</p></div>
+            <div class="contact-detail"><div class="icon"><i class="fa fa-envelope"></i></div><p><strong>Investor Relations</strong><br />investor.relations@petrovertex.com</p></div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="contact-form">
+            <h3 style="font-size:24px;font-weight:600;color:var(--navy);margin-bottom:24px;font-family:'Playfair Display',serif">Send us a Message</h3>
+            <div class="row"><div class="col-md-6"><input type="text" placeholder="Full Name *" /></div><div class="col-md-6"><input type="email" placeholder="Email Address *" /></div></div>
+            <div class="row"><div class="col-md-6"><input type="tel" placeholder="Phone Number" /></div><div class="col-md-6"><select style="color:#888"><option value="">Select Enquiry Type</option><option>Investor Relations</option><option>Media &amp; Press</option><option>Business Partnership</option><option>Careers</option><option>General Enquiry</option></select></div></div>
+            <textarea placeholder="Your Message *"></textarea>
+            <button class="btn-navy"><i class="fa fa-paper-plane" style="margin-right:8px"></i>Send Message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /main-home -->
+
+<!-- DETAIL PAGES -->
+<div id="pages-container">
+  <div class="detail-page" id="page-about">
+    <div class="page-hero"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1800&h=700&fit=crop&auto=format" alt="About" /><div class="page-hero-content"><div><button class="back-btn" onclick="showHome()"><i class="fa fa-arrow-left"></i> Back to Home</button><h1>About PetroVertex Industries</h1><p>A legacy of innovation, engineering excellence, and commitment to building India’s chemical future.</p></div></div></div>
+    <div class="page-content"><div class="container"><div class="row"><div class="col-lg-8"><div class="section-label">Our Story</div><h3>Seven Decades of Chemical Innovation</h3><p>Founded in 1966, PetroVertex Industries Limited has grown from a single textile plant to one of the world’s most integrated petrochemical corporations. Our journey reflects the transformation of Indian industry — from import dependence to global export leadership.</p><p>Under the leadership of our Chairman and Managing Director, we continue to pioneer innovations in green chemistry, advanced materials, and sustainable energy — positioning PetroVertex as the chemistry backbone of India’s growth story.</p></div><div class="col-lg-4"><div style="background:var(--gray);padding:28px"><h4 style="font-size:18px;font-weight:600;color:var(--navy);margin-bottom:20px;font-family:'Playfair Display',serif">Key Facts</h4><div style="border-bottom:1px solid #ddd;padding-bottom:12px;margin-bottom:12px"><div style="font-size:28px;font-weight:600;font-family:'Playfair Display',serif;color:var(--navy)">1966</div><div style="font-size:12px;color:#888;font-family:'Nunito',sans-serif">Year Founded</div></div><div style="border-bottom:1px solid #ddd;padding-bottom:12px;margin-bottom:12px"><div style="font-size:28px;font-weight:600;font-family:'Playfair Display',serif;color:var(--navy)">85,000+</div><div style="font-size:12px;color:#888;font-family:'Nunito',sans-serif">Employees Worldwide</div></div><div style="border-bottom:1px solid #ddd;padding-bottom:12px;margin-bottom:12px"><div style="font-size:28px;font-weight:600;font-family:'Playfair Display',serif;color:var(--navy)">100+</div><div style="font-size:12px;color:#888;font-family:'Nunito',sans-serif">Countries Served</div></div><div><div style="font-size:28px;font-weight:600;font-family:'Playfair Display',serif;color:var(--navy)">8</div><div style="font-size:12px;color:#888;font-family:'Nunito',sans-serif">R&amp;D Centres</div></div></div></div></div><div class="sub-grid"><div class="sub-card"><h4>Our Vision</h4><p>To be the world’s most innovative and sustainable petrochemical company, creating superior value for all stakeholders through transformative chemistry, operational excellence, and responsible growth.</p></div><div class="sub-card"><h4>Manufacturing Excellence</h4><p>Five world-scale manufacturing complexes operating with ISO 9001, ISO 14001 and OHSAS 18001 certifications, serving 100+ countries with consistent product quality and reliable supply.</p></div><div class="sub-card"><h4>Global R&amp;D</h4><p>Over 5,000 scientists and engineers at 8 dedicated R&amp;D centres developing next-generation catalysts, polymers, composites, and sustainable materials for tomorrow’s industries.</p></div></div></div></div>
+  </div>
+
+  <div class="detail-page" id="page-businesses">
+    <div class="page-hero"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1800&h=700&fit=crop&auto=format" alt="Businesses" /><div class="page-hero-content"><div><button class="back-btn" onclick="showHome()"><i class="fa fa-arrow-left"></i> Back to Home</button><h1>Our Businesses</h1><p>A diversified portfolio of world-scale petrochemical and energy businesses powering industries globally.</p></div></div></div>
+    <div class="page-content"><div class="container"><div class="section-label">Business Portfolio</div><h3>Integrated Value Chains Across Petrochemicals</h3><p>PetroVertex operates across the entire petrochemical value chain — from crude oil refining to finished specialty materials — enabling unmatched integration, cost competitiveness and customer service across six core business segments.</p><div class="sub-grid"><div class="sub-card"><h4>Polymers</h4><p>World-scale production of polyethylene, polypropylene, PVC and specialty polymers serving packaging, automotive, construction and consumer goods sectors.</p></div><div class="sub-card"><h4>Aromatics</h4><p>Integrated benzene, toluene, xylene and downstream derivatives complex, supplying global chemical and materials manufacturers with high-purity aromatic feedstocks.</p></div><div class="sub-card"><h4>Fibre Intermediates</h4><p>PTA, MEG and related intermediates that form the backbone of the global polyester and textile industries, produced at one of the world’s largest single-site complexes.</p></div><div class="sub-card"><h4>Elastomers</h4><p>Synthetic rubber, butadiene derivatives and specialty elastomers for automotive tyre, industrial rubber, and high-performance applications.</p></div><div class="sub-card"><h4>Refining &amp; Marketing</h4><p>A 68 MMTPA integrated refinery at Jamnagar — one of the world’s largest — producing transportation fuels, lubricant base oils and petrochemical feedstocks.</p></div><div class="sub-card"><h4>New Materials</h4><p>Advanced composites, carbon fibre, bio-based polymers and sustainable packaging solutions for aerospace, defence, electronics and next-generation consumer markets.</p></div></div></div></div>
+  </div>
+
+  <div class="detail-page" id="page-sustainability-page">
+    <div class="page-hero"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1800&h=700&fit=crop&auto=format" alt="Sustainability" /><div class="page-hero-content"><div><button class="back-btn" onclick="showHome()"><i class="fa fa-arrow-left"></i> Back to Home</button><h1>Sustainability</h1><p>Our commitment to net-zero carbon by 2035 and building a circular economy for petrochemicals.</p></div></div></div>
+    <div class="page-content"><div class="container"><div class="section-label">Our Strategy</div><h3>Net Zero Carbon by 2035</h3><p>PetroVertex has committed to net-zero Scope 1 and Scope 2 carbon emissions by 2035. Since 2018, we have reduced carbon intensity by 45% and invested ₹75,000 Cr in renewable energy infrastructure across solar, wind and green hydrogen.</p><div class="sub-grid"><div class="sub-card"><h4>Green Hydrogen</h4><p>Developing 1 GW green hydrogen production capacity by 2030, targeting zero-emission feedstocks for our chemicals and refining operations.</p></div><div class="sub-card"><h4>Circular Economy</h4><p>Recycling over 1 billion PET bottles annually into food-grade rPET resin — a closed-loop solution for the global packaging industry.</p></div><div class="sub-card"><h4>Bioenergy</h4><p>Converting agricultural residues into bioethylene feedstocks, reducing fossil naphtha dependence by 20% by 2030 across our olefins complexes.</p></div></div></div></div>
+  </div>
+
+  <div class="detail-page" id="page-investors-page">
+    <div class="page-hero"><img src="https://images.unsplash.com/photo-1560472355-109703aa3edc?w=1800&h=700&fit=crop&auto=format" alt="Investors" /><div class="page-hero-content"><div><button class="back-btn" onclick="showHome()"><i class="fa fa-arrow-left"></i> Back to Home</button><h1>Investor Relations</h1><p>Transparent reporting, consistent performance, and long-term value creation for all shareholders.</p></div></div></div>
+    <div class="page-content"><div class="container"><div class="section-label">Financial Highlights FY2025-26</div><h3>Delivering Consistent Value to Shareholders</h3><p>PetroVertex has delivered compounded annual revenue growth of 14% over the past decade, with a track record of consistent dividend payments and strong free cash flow generation across business cycles.</p><div class="sub-grid"><div class="sub-card"><h4>Annual Reports</h4><p>Download our integrated annual reports covering financial, operational, and sustainability performance with full statutory disclosures.</p></div><div class="sub-card"><h4>Quarterly Results</h4><p>Access Q4 FY26 results including income statement, balance sheet, cash flow statement, and management commentary.</p></div><div class="sub-card"><h4>Corporate Governance</h4><p>PetroVertex maintains the highest standards of corporate governance, with an independent board, robust audit processes, and transparent disclosures.</p></div></div></div></div>
+  </div>
+
+  <div class="detail-page" id="page-careers-page">
+    <div class="page-hero"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1800&h=700&fit=crop&auto=format" alt="Careers" /><div class="page-hero-content"><div><button class="back-btn" onclick="showHome()"><i class="fa fa-arrow-left"></i> Back to Home</button><h1>Careers at PetroVertex</h1><p>Join 85,000+ professionals building the future of chemistry and energy across 30+ countries.</p></div></div></div>
+    <div class="page-content"><div class="container"><div class="section-label">Why PetroVertex</div><h3>Where Talent Meets Opportunity</h3><p>PetroVertex offers a unique environment where engineers, scientists, business professionals, and technologists solve some of the world’s most complex industrial challenges.</p><div class="sub-grid"><div class="sub-card"><h4>Engineering &amp; Operations</h4><p>Roles in process engineering, mechanical, electrical, instrumentation, and plant operations at our world-class manufacturing complexes.</p></div><div class="sub-card"><h4>Research &amp; Technology</h4><p>Positions for chemists, material scientists, and engineers at our R&amp;D centres developing next-generation catalysts, polymers, and sustainable materials.</p></div><div class="sub-card"><h4>Corporate Functions</h4><p>Opportunities in finance, strategy, HR, IT, sustainability, legal, and corporate communications for graduates and experienced professionals.</p></div></div></div></div>
+  </div>
+
+  <div class="detail-page" id="page-news-page">
+    <div class="page-hero"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1800&h=700&fit=crop&auto=format" alt="News" /><div class="page-hero-content"><div><button class="back-btn" onclick="showHome()"><i class="fa fa-arrow-left"></i> Back to Home</button><h1>News &amp; Media</h1><p>The latest announcements, press releases, and media resources from PetroVertex Industries.</p></div></div></div>
+    <div class="page-content"><div class="container"><div class="section-label">Press Releases</div><h3>Latest Announcements</h3><div class="news-grid" style="margin-top:32px"><div class="news-card"><div style="overflow:hidden"><img src="https://images.unsplash.com/photo-1560472355-109703aa3edc?w=700&h=440&fit=crop&auto=format" alt="" /></div><div class="news-card-body"><div class="news-card-date">March 2026</div><h4>PetroVertex commissions world’s largest single-train cracker unit</h4><p>The state-of-the-art facility at Dahej complex will produce 2.5 MTPA of ethylene, dramatically increasing downstream polymer capacity.</p><a href="#" class="news-read-more">Read Full Release</a></div></div><div class="news-card"><div style="overflow:hidden"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700&h=440&fit=crop&auto=format" alt="" /></div><div class="news-card-body"><div class="news-card-date">February 2026</div><h4>PetroVertex signs strategic partnership for green hydrogen production</h4><p>A landmark agreement to develop 1 GW green hydrogen capacity by 2030.</p><a href="#" class="news-read-more">Read Full Release</a></div></div><div class="news-card"><div style="overflow:hidden"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=700&h=440&fit=crop&auto=format" alt="" /></div><div class="news-card-body"><div class="news-card-date">January 2026</div><h4>R&amp;D breakthrough: Bio-based PET achieves commercial purity milestone</h4><p>Our Vadodara research centre has achieved 99.98% purity in bio-based PET production, a global first.</p><a href="#" class="news-read-more">Read Full Release</a></div></div></div></div></div>
+  </div>
+</div><!-- /pages-container -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-newsletter"><div class="container"><div class="row align-items-center"><div class="col-md-5"><h5>Stay Informed</h5><p>Subscribe to PetroVertex investor updates and press releases.</p></div><div class="col-md-7"><div class="newsletter-form"><input type="email" placeholder="Enter your email address" /><button>Subscribe <i class="fa fa-arrow-right"></i></button></div></div></div></div></div>
+  <div class="footer-body"><div class="container"><div class="row">
+    <div class="col-lg-3 col-md-6"><div class="footer-brand"><h3>PetroVertex</h3><p>Chemistry that Powers the World. Building sustainable value across the global petrochemical value chain since 1966.</p><div class="footer-contact-item"><i class="fa fa-map-marker-alt"></i><span>Maker Chambers IV, 222 Nariman Point, Mumbai 400 021</span></div><div class="footer-contact-item"><i class="fa fa-phone"></i><span>+91 22 3555 5000</span></div><div class="footer-contact-item"><i class="fa fa-envelope"></i><span>investor.relations@petrovertex.com</span></div></div></div>
+    <div class="col-lg-2 col-md-6 footer-col"><h6>About Us</h6><a href="#" target="_blank">Our History</a><a href="#" target="_blank">Leadership</a><a href="#" target="_blank">Board of Directors</a><a href="#" target="_blank">PV Foundation</a><a href="#" target="_blank">Innovation</a><a href="#" target="_blank">Manufacturing</a><a href="#" target="_blank">Awards</a></div>
+    <div class="col-lg-2 col-md-6 footer-col"><h6>Businesses</h6><a href="#" target="_blank">Polymers</a><a href="#" target="_blank">Aromatics</a><a href="#" target="_blank">Fibre Intermediates</a><a href="#" target="_blank">Elastomers</a><a href="#" target="_blank">Refining &amp; Marketing</a><a href="#" target="_blank">New Materials</a><a href="#" target="_blank">New Energy</a></div>
+    <div class="col-lg-2 col-md-6 footer-col"><h6>Sustainability</h6><a href="#" target="_blank">Sustainability Report</a><a href="#" target="_blank">Net-Zero Roadmap</a><a href="#" target="_blank">Decarbonisation</a><a href="#" target="_blank">Green Hydrogen</a><a href="#" target="_blank">Circular Economy</a><a href="#" target="_blank">HSE Standards</a><a href="#" target="_blank">CSR</a></div>
+    <div class="col-lg-3 col-md-6 footer-col"><h6>Quick Links</h6><a href="#" target="_blank">Stock Quote</a><a href="#" target="_blank">Annual Reports</a><a href="#" target="_blank">Quarterly Results</a><a href="javascript:void(0)" onclick="scrollToContact()">Contact Us</a><a href="#" target="_blank">Media Centre</a><a href="#" target="_blank">Careers</a><a href="#" target="_blank">Global Presence</a></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container"><div class="d-flex justify-content-between align-items-center flex-wrap gap-3"><p>&copy; <span id="footerYear"></span> PetroVertex Industries Limited. All rights reserved.</p><div class="d-flex align-items-center gap-4 flex-wrap"><div class="legal-links"><a href="#" target="_blank">Privacy Policy</a><a href="#" target="_blank">Terms of Use</a><a href="#" target="_blank">Cookie Policy</a><a href="#" target="_blank">Accessibility</a></div><div class="social-links"><a href="#" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a><a href="#" target="_blank" title="X"><i class="fab fa-x-twitter"></i></a><a href="#" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a><a href="#" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a></div></div></div></div></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('footerYear').textContent = new Date().getFullYear();
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  if (window.scrollY > 40) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+let currentSlide = 0;
+const totalSlides = 4;
+let carouselTimer;
+function goToSlide(n) {
+  document.getElementById('slide-' + currentSlide).classList.remove('active');
+  document.querySelectorAll('.hero-dot')[currentSlide].classList.remove('active');
+  currentSlide = (n + totalSlides) % totalSlides;
+  document.getElementById('slide-' + currentSlide).classList.add('active');
+  document.querySelectorAll('.hero-dot')[currentSlide].classList.add('active');
+}
+function nextSlide() { goToSlide(currentSlide + 1); resetTimer(); }
+function prevSlide() { goToSlide(currentSlide - 1); resetTimer(); }
+function resetTimer() {
+  clearInterval(carouselTimer);
+  carouselTimer = setInterval(() => goToSlide(currentSlide + 1), 5500);
+}
+resetTimer();
+function switchTab(id) {
+  document.querySelectorAll('.s-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.s-panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+function showPage(id) {
+  document.getElementById('main-home').style.display = 'none';
+  document.getElementById('pages-container').style.display = 'block';
+  document.querySelectorAll('.detail-page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showHome() {
+  document.getElementById('main-home').style.display = 'block';
+  document.getElementById('pages-container').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function scrollToContact() {
+  showHome();
+  setTimeout(() => {
+    const el = document.getElementById('contact');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }, 100);
+}
+function openSidebar() {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function toggleSidebarSection(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+function toggleSearch() {
+  const overlay = document.getElementById('searchOverlay');
+  overlay.classList.toggle('open');
+  if (overlay.classList.contains('open')) {
+    document.body.style.overflow = 'hidden';
+    overlay.querySelector('input').focus();
+  } else {
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const so = document.getElementById('searchOverlay');
+    if (so.classList.contains('open')) toggleSearch();
+    else closeSidebar();
+  }
+});
+</script>
+</body>
+</html>
